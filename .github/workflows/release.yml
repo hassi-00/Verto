@@ -1,0 +1,29 @@
+name: release
+
+# Al publicar una etiqueta vX.Y.Z se compila Verto.exe en Windows y se adjunta a la Release.
+# Pushing a vX.Y.Z tag builds Verto.exe on Windows and attaches it to the Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m venv .venv
+          .venv\Scripts\python.exe -m pip install -e ".[dev]" pyinstaller
+      - name: Build
+        run: .\build_exe.ps1
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.ref_name }}" "dist\Verto-$("${{ github.ref_name }}".TrimStart('v'))-windows.exe" --clobber

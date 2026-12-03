@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tools and scratch output
+tools/epubcheck*/
+*.epub
+samples/
+!samples/README.md
+
+# Notas internas
+CLAUDE.md
+build/
+dist/
+/Verto.spec
